@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>FERN — Video Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#07110d;--panel:#0d1913;--panel2:#122219;--line:#20392a;--green:#9dff75;--green2:#5bdc73;--muted:#8da397;--white:#eff8f1;--red:#ff9b8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173a26 0%,#07110d 48%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.16em;font-size:18px}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--green),#39a95d);display:grid;place-items:center;color:#06100a;font-size:20px;box-shadow:0 0 26px #8cff6b30}.pill{font-size:10px;letter-spacing:.13em;color:var(--green);border:1px solid #9dff7544;border-radius:30px;padding:7px 11px}
+.hero{text-align:center;padding:60px 0 34px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.25em;font-weight:800}.hero h1{font-size:clamp(39px,7vw,66px);line-height:1.02;letter-spacing:-.055em;margin:17px 0 13px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);line-height:1.8;margin:0;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);gap:17px;align-items:start;margin-bottom:54px}.card{background:linear-gradient(145deg,#102018f2,#0b1510f2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 22px 70px #0005}.card h2{font-size:14px;margin:0 0 5px}.sub{color:var(--muted);font-size:11px;line-height:1.7;margin:0 0 19px}
+.tabs{display:flex;gap:8px;margin-bottom:21px}.tab{border:1px solid var(--line);background:#0a140e;color:var(--muted);padding:10px 13px;border-radius:10px;font-size:11px;cursor:pointer}.tab.active{background:#193321;color:var(--green);border-color:#5c9b5d}
+.label{font-size:11px;color:#c4d5c9;font-weight:700;display:block;margin:0 0 9px}.inputrow{display:flex;gap:9px}.url{flex:1;min-width:0;background:#07110d;border:1px solid #294334;color:white;border-radius:11px;padding:14px;font-size:12px;outline:none}.url:focus{border-color:var(--green);box-shadow:0 0 0 3px #9dff7514}
+button{font:inherit}.primary{background:var(--green);color:#07110d;border:0;border-radius:11px;padding:0 17px;font-size:11px;font-weight:850;cursor:pointer;transition:.18s}.primary:hover{background:#b6ff98;transform:translateY(-1px)}button:focus-visible{outline:2px solid white;outline-offset:3px}.secondary{background:#14251a;border:1px solid #31523a;color:#dff3e2;border-radius:10px;padding:10px 13px;font-size:11px;cursor:pointer}.hint{font-size:10px;color:#81978a;line-height:1.7;margin:10px 2px 0}
+.preview{display:none;margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#08110c}.preview.show{display:block}.preview iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.previewfoot{padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.previewfoot strong{font-size:11px}.previewfoot span{font-size:10px;color:var(--muted)}
+.drop{border:1px dashed #42644b;background:#0a150e;border-radius:14px;padding:25px 15px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--green);background:#102116}.uploadicon{width:40px;height:40px;border-radius:13px;margin:0 auto 11px;background:#1b3523;color:var(--green);display:grid;place-items:center;font-size:20px}.drop strong{display:block;font-size:12px}.drop small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.videoarea{display:none;margin-top:15px}.videoarea.show{display:block}.videoarea video{width:100%;max-height:390px;background:#000;border-radius:12px}.fileinfo{display:none;margin-top:11px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:space-between;gap:10px}.fileinfo.show{display:flex}.fileinfo div{min-width:0}.fileinfo b{display:block;font-size:11px;overflow-wrap:anywhere}.fileinfo small{color:var(--muted);font-size:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.notice{display:flex;gap:10px;padding:12px;border-radius:11px;background:#142319;border:1px solid #294a32;margin-top:18px;color:#a9bcae;font-size:10px;line-height:1.7}.notice b{color:var(--green)}
+.sidecard{margin-bottom:14px}.mode{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff10;font-size:11px}.mode:last-child{border:0;padding-bottom:0}.mode span:last-child{color:var(--green);font-size:10px}.history{display:flex;flex-direction:column;gap:8px}.historyitem{display:flex;gap:9px;align-items:center;padding:10px;background:#0a140e;border:1px solid #1c3023;border-radius:10px;min-width:0}.historyitem .ico{width:29px;height:29px;display:grid;place-items:center;background:#193321;border-radius:8px;color:var(--green);flex:none}.historyitem div{min-width:0}.historyitem b{font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.historyitem small{font-size:9px;color:var(--muted)}
+.empty{font-size:10px;color:#71877a;line-height:1.7;padding:10px 2px}.footer{padding:0 0 30px;text-align:center;color:#607368;font-size:9px;letter-spacing:.08em}.hidden{display:none!important}.status{font-size:10px;color:var(--muted);min-height:16px;margin-top:9px}.status.error{color:var(--red)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:48px 0 28px}.card{padding:17px}}@media(max-width:520px){.wrap{width:calc(100% - 24px)}.inputrow{flex-direction:column}.primary{padding:14px}.tabs{display:grid;grid-template-columns:1fr 1fr}.top{height:66px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand"><div class="mark">⌁</div>FERN</div><div class="pill">VIDEO WORKSPACE / V1.1</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A CALMER WAY TO HANDLE VIDEO</div><h1>Your videos.<br><span>Your space.</span></h1><p>リンクをプレビューし、手元の動画を再生・管理。<br>必要な機能だけを、心地よいひとつの場所に。</p></section>
+<div class="layout">
+<section class="card">
+<div class="tabs"><button class="tab active" id="urlTab">URLプレビュー</button><button class="tab" id="fileTab">ローカル動画</button></div>
+<div id="urlPanel">
+<h2>動画URLを開く</h2><p class="sub">対応する動画リンクを入力すると、利用可能な公式プレーヤーでプレビューできます。</p>
+<label class="label" for="videoUrl">動画URL</label><div class="inputrow"><input class="url" id="videoUrl" type="url" placeholder="YouTubeのURLを貼り付け..." autocomplete="url"><button class="primary" id="previewBtn">プレビュー ↗</button></div>
+<p class="hint">YouTubeは埋め込みプレーヤーで表示します。埋め込みが提供元やネットワークで制限されている場合は再生できません。</p><div class="status" id="urlStatus" role="status"></div>
+<div class="preview" id="preview"><iframe id="player" title="動画プレビュー" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="previewfoot"><strong id="videoTitle">動画プレビュー</strong><button class="secondary" id="openSource">提供元のページを別タブで開く ↗</button></div></div>
+<div class="notice"><span>✦</span><div><b>利用について</b><br>外部動画は提供元の公式再生機能を利用します。保存は提供元が認める公式手段をご利用ください。</div></div>
+</div>
+<div id="filePanel" class="hidden">
+<h2>ローカル動画</h2><p class="sub">この端末にある動画をブラウザ内で再生できます。ファイルはサーバーへアップロードされません。</p>
+<input id="fileInput" type="file" accept="video/*" class="hidden">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="動画ファイルを選択"><div class="uploadicon">↑</div><strong>動画ファイルを選択、またはここにドロップ</strong><small>MP4・WebMなど、ブラウザが再生できる形式</small></div>
+<div class="fileinfo" id="fileInfo"><div><b id="fileName"></b><small id="fileSize"></small></div><span style="color:var(--green);font-size:10px">読み込み済み</span></div>
+<div class="videoarea" id="videoArea"><video id="localPlayer" controls playsinline></video><div class="actions"><button class="secondary" id="saveBtn">選択したファイルを保存 ↓</button><button class="secondary" id="clearBtn">ファイルを閉じる</button></div></div>
+<div class="notice"><span>✦</span><div><b>プライバシー</b><br>選択した動画はこのブラウザ内で処理します。ページを閉じると読み込み状態はリセットされます。</div></div>
+</div>
+</section>
+<aside>
+<section class="card sidecard"><h2>WORKSPACE STATUS</h2><p class="sub">現在の動作モード</p><div class="mode"><span>ローカル再生</span><span>利用可能</span></div><div class="mode"><span>URLプレビュー</span><span>接続環境に依存</span></div><div class="mode"><span>外部ダウンロード</span><span>非対応</span></div></section>
+<section class="card"><h2>最近開いたリンク</h2><p class="sub">このブラウザにのみ保存されます。</p><div class="history" id="history"><div class="empty">まだ履歴はありません。動画URLをプレビューすると、ここに表示されます。</div></div><div class="actions"><button class="secondary" id="clearHistory">履歴を消去</button></div></section>
+</aside>
+</div>
+</main>
+<footer class="wrap footer">FERN © 2026 · YOUR PERSONAL VIDEO WORKSPACE</footer>
+<script>
+const $=id=>document.getElementById(id);let selectedFile=null,objectUrl=null,currentSource='';
+function setTab(which){const isUrl=which==='url';$('urlPanel').classList.toggle('hidden',!isUrl);$('filePanel').classList.toggle('hidden',isUrl);$('urlTab').classList.toggle('active',isUrl);$('fileTab').classList.toggle('active',!isUrl)}
+$('urlTab').onclick=()=>setTab('url');$('fileTab').onclick=()=>setTab('file');
+function getVideoId(raw){try{const u=new URL(raw);if(u.protocol!=='https:')return null;const host=u.hostname.toLowerCase();if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(host)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);return m?m[2]:null}}catch(e){}return null}
+function safeUrl(raw){try{const u=new URL(raw);return u.protocol==='https:'?u:null}catch(e){return null}}
+function addHistory(url,id){let items=[];try{items=JSON.parse(localStorage.getItem('fern-history')||'[]')}catch(e){}items=[{url,id,at:Date.now()},...items.filter(x=>x.url!==url)].slice(0,5);try{localStorage.setItem('fern-history',JSON.stringify(items))}catch(e){}renderHistory()}
+function renderHistory(){let items=[];try{items=JSON.parse(localStorage.getItem('fern-history')||'[]')}catch(e){}const root=$('history');root.innerHTML='';if(!items.length){root.innerHTML='<div class="empty">まだ履歴はありません。動画URLをプレビューすると、ここに表示されます。</div>';return}items.forEach(item=>{const el=document.createElement('div');el.className='historyitem';const ico=document.createElement('span');ico.className='ico';ico.textContent='▶';const box=document.createElement('div');const b=document.createElement('b');b.textContent='YouTube · '+item.id;const sm=document.createElement('small');sm.textContent=new Date(item.at).toLocaleString();box.append(b,sm);el.append(ico,box);el.title=item.url;el.onclick=()=>{$('videoUrl').value=item.url;setTab('url');preview()};el.style.cursor='pointer';root.append(el)})}
+function preview(){const raw=$('videoUrl').value.trim(),u=safeUrl(raw);if(!u){$('urlStatus').textContent='https:// から始まる有効なURLを入力してください。';$('urlStatus').className='status error';return}const id=getVideoId(raw);if(!id){$('urlStatus').textContent='現在のURLプレビューはYouTubeリンクに対応しています。';$('urlStatus').className='status error';return}$('urlStatus').textContent='';$('urlStatus').className='status';$('player').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);$('preview').classList.add('show');$('videoTitle').textContent='YouTube動画 · '+id;currentSource='https://www.youtube.com/watch?v='+encodeURIComponent(id);$('openSource').onclick=()=>window.open(currentSource,'_blank','noopener,noreferrer');addHistory(currentSource,id)}
+$('previewBtn').onclick=preview;$('videoUrl').addEventListener('keydown',e=>{if(e.key==='Enter')preview()});
+function fmt(n){return n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function chooseFile(file){if(!file)return;if(!file.type.startsWith('video/')){alert('動画ファイルを選択してください。');return}if(objectUrl)URL.revokeObjectURL(objectUrl);selectedFile=file;objectUrl=URL.createObjectURL(file);$('localPlayer').src=objectUrl;$('fileName').textContent=file.name;$('fileSize').textContent=fmt(file.size);$('fileInfo').classList.add('show');$('videoArea').classList.add('show')}
+$('drop').onclick=()=>$('fileInput').click();$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileInput').click()}};$('fileInput').onchange=e=>chooseFile(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');chooseFile(e.dataTransfer.files[0])};
+$('saveBtn').onclick=()=>{if(!selectedFile)return;const a=document.createElement('a');a.href=objectUrl;a.download=selectedFile.name;document.body.append(a);a.click();a.remove()};
+$('clearBtn').onclick=()=>{ $('localPlayer').pause();$('localPlayer').removeAttribute('src');$('localPlayer').load();if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;selectedFile=null;$('fileInput').value='';$('fileInfo').classList.remove('show');$('videoArea').classList.remove('show')};
+$('clearHistory').onclick=()=>{localStorage.removeItem('fern-history');renderHistory()};renderHistory();
+</script>
+</body></html>
